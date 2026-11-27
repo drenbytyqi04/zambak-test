@@ -28,7 +28,7 @@ export const site = {
   },
 
   // Vendos renderimin e vërtetë në public/images/ dhe ndrysho rrugën këtu.
-  heroImage: "/images/hero-placeholder.svg",
+  heroImage: "/images/zambak-render-1.jpg",
 
   // Distancat: TODO zëvendëso me vlerat reale.
   distances: [

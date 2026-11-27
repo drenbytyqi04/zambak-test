@@ -43,9 +43,10 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="-z-10 object-cover"
+            className="-z-10 object-cover object-[65%_center]"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950 via-forest-950/50 to-forest-950/20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950 via-forest-950/55 to-forest-950/25" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/70 via-forest-950/25 to-transparent" />
           <div className="mx-auto w-full max-w-7xl px-4 pb-10 pt-32 sm:px-6 sm:pb-14">
             <Reveal>
               <p className="text-sm uppercase tracking-[0.35em] text-sand-300">{site.city} · {site.investor}</p>
