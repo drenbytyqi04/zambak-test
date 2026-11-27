@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0e1912;
+  --color-forest-900: #14241a;
+  --color-forest-800: #1c3324;
+  --color-forest-700: #284630;
+  --color-forest-600: #365c40;
+  --color-forest-500: #4a7655;
+  --color-sand-50: #faf8f3;
+  --color-sand-100: #f2ede2;
+  --color-sand-200: #e5dccb;
+  --color-sand-300: #d4c4a5;
+  --color-sand-500: #b4935e;
+  --color-sand-600: #977645;
+  --color-ink: #1b1f1c;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sand-50);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-sand-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
