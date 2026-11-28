@@ -13,6 +13,7 @@ import { StatusBadge } from "./StatusBadge";
 import dynamic from "next/dynamic";
 
 const Unit3D = dynamic(() => import("./Unit3D").then((m) => m.Unit3D), { ssr: false });
+const UnitTour = dynamic(() => import("./UnitTour").then((m) => m.UnitTour), { ssr: false });
 
 type Tab = "2d" | "3d" | "360";
 
@@ -96,7 +97,15 @@ export function UnitDetail({ id }: { id: string }) {
                 (media.tour360 ? (
                   <iframe src={media.tour360} title={`Turi virtual 360°: ${unitTitle(unit)}`} allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowFullScreen className="aspect-video w-full rounded-2xl border-0" />
                 ) : (
-                  <Soon icon={<Rotate3d size={28} />} title="Turi virtual 360°" text="Turi virtual 360° do të shtohet së shpejti. Ndërkohë, na kontaktoni për një vizitë." />
+                  <div className="mx-auto max-w-5xl">
+                    <UnitTour
+                      src={`/plans/3d/O${unit.building}-${unit.code}.json`}
+                      floor={`/plans/3d/O${unit.building}-${unit.code}-floor.webp`}
+                    />
+                    <p className="mt-2 text-center text-xs text-ink/50">
+                      Tur virtual i gjeneruar nga planimetria: mobilimi është ilustrues.
+                    </p>
+                  </div>
                 ))}
             </motion.div>
           </AnimatePresence>
@@ -120,16 +129,6 @@ export function UnitDetail({ id }: { id: string }) {
           </div>
         )}
       </section>
-    </div>
-  );
-}
-
-function Soon({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return (
-    <div className="mx-auto flex max-w-md flex-col items-center rounded-3xl bg-sand-50 px-8 py-14 text-center ring-1 ring-sand-200">
-      <span className="grid size-14 place-items-center rounded-2xl bg-sand-100 text-forest-700">{icon}</span>
-      <p className="mt-5 font-serif text-2xl text-forest-900">{title}</p>
-      <p className="mt-2 text-ink/60">{text}</p>
     </div>
   );
 }
