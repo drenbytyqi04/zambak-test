@@ -71,7 +71,7 @@ const TYPICAL_FLOOR: Record<number, { code: string; type: string; area: number }
 const COMMERCIAL: Record<number, { code: string; area: number; sold?: boolean }[]> = {
   1: [
     { code: "L01", area: 142.98, sold: true },
-    { code: "L02–03", area: 293.6 },
+    { code: "L02-03", area: 293.6 },
     { code: "L04", area: 59.05 },
     { code: "L05", area: 91.72 },
     { code: "L06", area: 91.07, sold: true },
@@ -161,6 +161,10 @@ export const unitTitle = (u: Unit) =>
     : `Banesa ${u.code} · Objekti ${u.building}, ${floorLabel(u.floor)}`;
 export const planImage = (u: Pick<Unit, "building" | "floor">) =>
   `/plans/objekti-${u.building}-${u.floor === 0 ? "perdhesa" : "kati"}.webp`;
+// Planimetria e vetë njësisë: prerje 2D për banesat, planimetria e përdhesës për lokalet.
+export const unitPlanImage = (u: Pick<Unit, "kind" | "building" | "code" | "floor">) =>
+  u.kind === "banese" ? `/plans/units/O${u.building}-${u.code}.webp` : planImage(u);
+
 // Formatim manual (jo toLocaleString), që serveri dhe shfletuesi të japin të njëjtin tekst.
 export const formatArea = (a: number) => `${String(Math.round(a * 10) / 10).replace(".", ",")} m²`;
 export const formatPrice = (p: number | null) =>

@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MessageCircle, Phone, X, ZoomIn } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MessageCircle, Phone, X, ZoomIn } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
-import { floorLabel, formatArea, formatPrice, planImage, unitTitle, type Unit } from "@/data/apartments";
+import { floorLabel, formatArea, formatPrice, unitPlanImage, unitTitle, type Unit } from "@/data/apartments";
 import { StatusBadge } from "./StatusBadge";
 
 export function UnitDrawer({ unit, onClose }: { unit: Unit | null; onClose: () => void }) {
@@ -68,19 +69,19 @@ export function UnitDrawer({ unit, onClose }: { unit: Unit | null; onClose: () =
             <div className="p-6">
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm font-medium text-forest-900">
-                  {unit.kind === "lokal" ? "Planimetria e përdhesës" : "Planimetria e katit karakteristik"}
+                  {unit.kind === "lokal" ? "Planimetria e përdhesës" : "Planimetria e banesës"}
                 </p>
                 <a
-                  href={planImage(unit)}
+                  href={unitPlanImage(unit)}
                   target="_blank"
                   className="inline-flex items-center gap-1 text-xs text-sand-600 hover:underline"
                 >
                   <ZoomIn size={14} /> Hape të plotë
                 </a>
               </div>
-              <a href={planImage(unit)} target="_blank" className="block overflow-hidden rounded-xl border border-sand-200 bg-white">
+              <a href={unitPlanImage(unit)} target="_blank" className="block overflow-hidden rounded-xl border border-sand-200 bg-white">
                 <Image
-                  src={planImage(unit)}
+                  src={unitPlanImage(unit)}
                   alt={`Planimetria: Objekti ${unit.building}, ${floorLabel(unit.floor)}`}
                   width={2600}
                   height={1700}
@@ -88,14 +89,18 @@ export function UnitDrawer({ unit, onClose }: { unit: Unit | null; onClose: () =
                   sizes="(max-width: 640px) 100vw, 576px"
                 />
               </a>
-              <p className="mt-2 text-xs text-ink/50">
-                {unit.kind === "lokal"
-                  ? `Gjeni lokalin ${unit.code} në planimetri.`
-                  : `Gjeni banesën ${unit.code} në planimetri (të njëjtat banesa përsëriten në çdo kat).`}
-              </p>
+              {unit.kind === "lokal" && (
+                <p className="mt-2 text-xs text-ink/50">Gjeni lokalin {unit.code} në planimetri.</p>
+              )}
             </div>
 
             <div className="mt-auto grid gap-3 border-t border-sand-200 p-6 sm:grid-cols-2">
+              <Link
+                href={`/banesat/${unit.id}`}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-sand-500 px-5 py-3 text-sm font-medium text-forest-950 transition hover:bg-sand-300 sm:col-span-2"
+              >
+                Shiko detajet: 2D, 3D, 360° <ArrowRight size={18} />
+              </Link>
               <a
                 href={whatsappLink(`Përshëndetje, jam i interesuar për ${unitTitle(unit)} (${formatArea(unit.area)}) në ${site.name}.`)}
                 target="_blank"
