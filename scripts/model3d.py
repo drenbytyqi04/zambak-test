@@ -56,6 +56,28 @@ for i,c in enumerate(cs):
     if cv2.contourArea(h)>100: holes.append(toM(h))
     j=hier[0][j][0]
   shapes.append({'outer':toM(c),'holes':holes})
+# Hapjet në perimetër: pjesët e konturit pa mur. Deri 1,15 m = derë (e hapur), më shumë = dritare.
+pxm=S/mpp  # px për metër
+near=cv2.dilate(wall,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(0.35*pxm),int(0.35*pxm))))
+ring=(poly-[x0,y0])*S
+openings=[]
+for i in range(len(ring)):
+  a,b2=ring[i],ring[(i+1)%len(ring)]
+  L=np.hypot(*(b2-a)); n=max(int(L/(0.05*pxm)),2)
+  ts=np.linspace(0,1,n); cov=[]
+  for t in ts:
+    x,y=(a+(b2-a)*t).astype(int)
+    cov.append(0<=y<H and 0<=x<W and near[y,x]>0)
+  j=0
+  while j<n:
+    if cov[j]: j+=1; continue
+    k=j
+    while k<n and not cov[k]: k+=1
+    run=(ts[k-1]-ts[j])*L/pxm
+    if run>1.15:
+      pa_,pb_=a+(b2-a)*ts[j],a+(b2-a)*ts[k-1]
+      openings.append([[round(pa_[0]/S*mpp,3),round(pa_[1]/S*mpp,3)],[round(pb_[0]/S*mpp,3),round(pb_[1]/S*mpp,3)]])
+    j=k
 # tekstura e dyshemesë: planimetria me S2 px/pt, jashtë banesës e zbehur
 S2=4; pix=p.get_pixmap(matrix=pymupdf.Matrix(S2,S2),clip=R,alpha=False)
 tex=np.array(Image.frombytes('RGB',(pix.width,pix.height),pix.samples))
@@ -68,6 +90,6 @@ outside=np.array([240,236,228],np.float32)*(1-lines*0.12)
 tex=np.where(m2[...,None],inside,outside).astype(np.uint8)
 name=f'O{b}-{code}'
 Image.fromarray(tex).save(f'{OUT}/{name}-floor.webp',quality=86)
-json.dump({'w':round(W/S*mpp,3),'h':round(H/S*mpp,3),'unit':toM(cv2.approxPolyDP(((poly-[x0,y0])*S).astype(np.int32),1,True)),'walls':shapes},open(f'{OUT}/{name}.json','w'))
+json.dump({'w':round(W/S*mpp,3),'h':round(H/S*mpp,3),'unit':toM(cv2.approxPolyDP(((poly-[x0,y0])*S).astype(np.int32),1,True)),'walls':shapes,'windows':openings},open(f'{OUT}/{name}.json','w'))
 
-print(name,'m/pt',round(mpp,4),'size m',round(W/S*mpp,2),round(H/S*mpp,2),'walls',len(shapes),'tex',tex.shape)
+print(name,'m/pt',round(mpp,4),'size m',round(W/S*mpp,2),round(H/S*mpp,2),'walls',len(shapes),'windows',len(openings))

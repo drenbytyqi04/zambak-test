@@ -81,19 +81,17 @@ export function UnitDetail({ id }: { id: string }) {
               {tab === "2d" && (
                 <Image src={plan2d} alt={`Planimetria 2D: ${unitTitle(unit)}`} width={1800} height={1400} className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain" sizes="(max-width: 1024px) 100vw, 60vw" priority />
               )}
-              {tab === "3d" &&
-                (media.model3d ? (
-                  <div className="mx-auto max-w-4xl">
-                    <Unit3D
-                      src={`/plans/3d/O${unit.building}-${unit.code}.json`}
-                      floor={`/plans/3d/O${unit.building}-${unit.code}-floor.webp`}
-                    />
-                  </div>
-                ) : media.plan3d ? (
-                  <Image src={media.plan3d} alt={`Planimetria 3D: ${unitTitle(unit)}`} width={1800} height={1400} className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain" sizes="60vw" />
-                ) : (
-                  <Soon icon={<Box size={28} />} title="Planimetria 3D" text="Planimetria 3D me mobilim për këtë banesë do të shtohet së shpejti." />
-                ))}
+              {tab === "3d" && (
+                <div className="mx-auto max-w-4xl space-y-6">
+                  <Unit3D
+                    src={`/plans/3d/O${unit.building}-${unit.code}.json`}
+                    floor={`/plans/3d/O${unit.building}-${unit.code}-floor.webp`}
+                  />
+                  {media.plan3d && (
+                    <Image src={media.plan3d} alt={`Planimetria 3D me mobilim: ${unitTitle(unit)}`} width={1800} height={1400} className="mx-auto h-auto w-full rounded-2xl" sizes="60vw" />
+                  )}
+                </div>
+              )}
               {tab === "360" &&
                 (media.tour360 ? (
                   <iframe src={media.tour360} title={`Turi virtual 360°: ${unitTitle(unit)}`} allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowFullScreen className="aspect-video w-full rounded-2xl border-0" />

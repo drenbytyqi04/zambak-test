@@ -6,7 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // Modeli 3D i banesës: muret e nxjerra nga planimetria (metra) mbi teksturën e planimetrisë.
 type Ring = [number, number][];
-type Model = { w: number; h: number; unit: Ring; walls: { outer: Ring; holes: Ring[] }[] };
+type Model = { w: number; h: number; unit: Ring; walls: { outer: Ring; holes: Ring[] }[]; windows?: [[number, number], [number, number]][] };
 
 const WALL_H = 1.5;
 const SILL_H = 0.7;
@@ -89,12 +89,9 @@ export function Unit3D({ src, floor, onMissing }: { src: string; floor: string; 
           group.add(extrude(s, WALL_H));
         }
 
-        // Perimetri: parapet + xham (dritaret ku muri mungon)
+        // Dritaret: hapjet në perimetër (dyert e ngushta mbeten të hapura)
         const glass = new THREE.MeshPhysicalMaterial({ color: 0xbfd6dc, transparent: true, opacity: 0.28, roughness: 0.05 });
-        const ring = m.unit;
-        for (let i = 0; i < ring.length; i++) {
-          const [ax, ay] = ring[i];
-          const [bx, by] = ring[(i + 1) % ring.length];
+        for (const [[ax, ay], [bx, by]] of m.windows ?? []) {
           const len = Math.hypot(bx - ax, by - ay);
           if (len < 0.3) continue;
           const ang = Math.atan2(by - ay, bx - ax);
@@ -111,7 +108,9 @@ export function Unit3D({ src, floor, onMissing }: { src: string; floor: string; 
         group.position.set(-m.w / 2, 0, -m.h / 2);
         scene.add(group);
         const span = Math.max(m.w, m.h);
-        camera.position.set(span * 0.15, span * 1.05, span * 0.95);
+        // Distanca që modeli i plotë të futet në pamje (fov 35°), me pak hapësirë rreth tij
+        const dist = (span / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.05 * Math.max(1, 1.25 / camera.aspect);
+        camera.position.copy(new THREE.Vector3(0.12, 0.8, 0.68).normalize().multiplyScalar(dist));
         controls.target.set(0, 0, 0);
         sun.position.set(-span * 0.6, span * 1.2, span * 0.4);
         const sc = sun.shadow.camera as THREE.OrthographicCamera;

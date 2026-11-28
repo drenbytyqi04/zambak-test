@@ -4,11 +4,11 @@
 //  - tour360: link "embed" nga Kuula / Matterport / etj. për turin virtual 360°
 // Kur një fushë mungon, skeda përkatëse shfaq "së shpejti".
 
-//  - model3d: modeli 3D interaktiv i gjeneruar nga planimetria (public/plans/3d/O?-B?.json)
-export type UnitMedia = { plan3d?: string; tour360?: string; model3d?: boolean };
+// Modeli 3D interaktiv gjenerohet për çdo banesë me scripts/model3d.py (public/plans/3d/).
+// Nëse jepet edhe plan3d (renderim fotorealist), shfaqet si opsion i dytë te skeda 3D.
+export type UnitMedia = { plan3d?: string; tour360?: string };
 
 export const UNIT_MEDIA: Record<string, UnitMedia> = {
-  "O2-B3": { model3d: true }, // prova e parë
   // Shembull:
   // "O1-B1": { plan3d: "/plans/3d/O1-B1.webp", tour360: "https://kuula.co/share/collection/XXXX?fs=1&vr=1&thumbs=1" },
 };
