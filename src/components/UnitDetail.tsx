@@ -10,6 +10,9 @@ import { floorLabel, formatArea, formatPrice, planImage, unitPlanImage, unitTitl
 import { UNIT_MEDIA, mediaKey } from "@/data/media";
 import { useUnits } from "@/lib/store";
 import { StatusBadge } from "./StatusBadge";
+import dynamic from "next/dynamic";
+
+const Unit3D = dynamic(() => import("./Unit3D").then((m) => m.Unit3D), { ssr: false });
 
 type Tab = "2d" | "3d" | "360";
 
@@ -79,7 +82,14 @@ export function UnitDetail({ id }: { id: string }) {
                 <Image src={plan2d} alt={`Planimetria 2D: ${unitTitle(unit)}`} width={1800} height={1400} className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain" sizes="(max-width: 1024px) 100vw, 60vw" priority />
               )}
               {tab === "3d" &&
-                (media.plan3d ? (
+                (media.model3d ? (
+                  <div className="mx-auto max-w-4xl">
+                    <Unit3D
+                      src={`/plans/3d/O${unit.building}-${unit.code}.json`}
+                      floor={`/plans/3d/O${unit.building}-${unit.code}-floor.webp`}
+                    />
+                  </div>
+                ) : media.plan3d ? (
                   <Image src={media.plan3d} alt={`Planimetria 3D: ${unitTitle(unit)}`} width={1800} height={1400} className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain" sizes="60vw" />
                 ) : (
                   <Soon icon={<Box size={28} />} title="Planimetria 3D" text="Planimetria 3D me mobilim për këtë banesë do të shtohet së shpejti." />
